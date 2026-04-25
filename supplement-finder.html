@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplement Finder - EquiRelief</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar sticky-top">
+        <div class="nav-container">
+            <a href="index.html" class="logo">EquiRelief / EQUESTRIAN · EST. 2025</a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="journal.html" class="nav-link">Journal</a></li>
+                <li><a href="#" class="nav-link">Shop</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="finder-hero" style="background-color: #1A1208;">
+        <div class="hero-content">
+            <h1 class="hero-title">Find the Right Supplement for Your Horse</h1>
+            <p class="hero-subtitle">Answer a few questions and discover personalized supplement recommendations</p>
+        </div>
+    </section>
+
+    <div class="finder-container">
+        <!-- Wizard Container -->
+        <div id="wizard" class="wizard-container">
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text"><span id="currentStep">1</span>/3</div>
+
+            <!-- Step 1: Condition -->
+            <div class="wizard-step active" id="step1">
+                <h2>What condition would you like to address?</h2>
+                <p class="step-subtitle">Select all that apply</p>
+                <div class="conditions-grid">
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="joint">
+                        <span class="icon">🦴</span>
+                        <span class="label">Joint Health</span>
+                    </label>
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="gut">
+                        <span class="icon">🌿</span>
+                        <span class="label">Gut Health & Colic</span>
+                    </label>
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="hoof">
+                        <span class="icon">🐴</span>
+                        <span class="label">Hoof Health</span>
+                    </label>
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="parasite">
+                        <span class="icon">🔬</span>
+                        <span class="label">Parasite Control</span>
+                    </label>
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="laminitis">
+                        <span class="icon">🔥</span>
+                        <span class="label">Laminitis Support</span>
+                    </label>
+                    <label class="condition-card">
+                        <input type="checkbox" name="condition" value="calming">
+                        <span class="icon">🧘</span>
+                        <span class="label">Calming & Behaviour</span>
+                    </label>
+                </div>
+                <div class="wizard-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(1)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Horse Type -->
+            <div class="wizard-step" id="step2">
+                <h2>What type of horse do you have?</h2>
+                <p class="step-subtitle">Select one</p>
+                <div class="horse-types">
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="veteran">
+                        <span class="icon">🏆</span>
+                        <span class="label">Veteran (18+)</span>
+                    </label>
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="competition">
+                        <span class="icon">🥇</span>
+                        <span class="label">Competition Horse</span>
+                    </label>
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="leisure">
+                        <span class="icon">🌾</span>
+                        <span class="label">Leisure Horse</span>
+                    </label>
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="recovering">
+                        <span class="icon">💊</span>
+                        <span class="label">Recovering from Illness</span>
+                    </label>
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="young">
+                        <span class="icon">🌱</span>
+                        <span class="label">Young Horse</span>
+                    </label>
+                    <label class="horse-type-card">
+                        <input type="radio" name="horseType" value="pony">
+                        <span class="icon">🐎</span>
+                        <span class="label">Pony</span>
+                    </label>
+                </div>
+                <div class="wizard-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(2)">Next</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Priority -->
+            <div class="wizard-step" id="step3">
+                <h2>What matters most to you?</h2>
+                <p class="step-subtitle">Select one</p>
+                <div class="priority-grid">
+                    <label class="priority-card">
+                        <input type="radio" name="priority" value="best">
+                        <span class="icon">⭐</span>
+                        <span class="label">Best Overall</span>
+                        <span class="description">Top rated for effectiveness</span>
+                    </label>
+                    <label class="priority-card">
+                        <input type="radio" name="priority" value="value">
+                        <span class="icon">💰</span>
+                        <span class="label">Best Value</span>
+                        <span class="description">Great results at best price</span>
+                    </label>
+                    <label class="priority-card">
+                        <input type="radio" name="priority" value="safe">
+                        <span class="icon">✅</span>
+                        <span class="label">Competition Safe</span>
+                        <span class="description">No banned substances</span>
+                    </label>
+                    <label class="priority-card">
+                        <input type="radio" name="priority" value="natural">
+                        <span class="icon">🌿</span>
+                        <span class="label">Natural/Herbal</span>
+                        <span class="description">Plant-based ingredients</span>
+                    </label>
+                </div>
+                <div class="wizard-buttons">
+                    <button class="btn btn-secondary" onclick="previousStep()">Back</button>
+                    <button class="btn btn-primary" onclick="showResults()">Find My Supplement</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results" class="results-container" style="display: none;">
+            <div class="results-header">
+                <h2>Your Recommended Supplements</h2>
+                <p>Based on your horse's needs, here are the best options:</p>
+            </div>
+            <div class="results-grid" id="resultsGrid"></div>
+            <div class="results-disclosure">
+                <p><strong>Affiliate Disclosure:</strong> EquiRelief may earn a small commission from purchases made through our affiliate links. This helps us continue providing independent research and recommendations. We only recommend supplements we believe in.</p>
+            </div>
+            <div class="results-buttons">
+                <button class="btn btn-secondary" onclick="startOver()">Start Over</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="background-color: #1A1208;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>EquiRelief</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="journal.html">Journal</a></li>
+                        <li><a href="supplement-finder.html">Supplement Finder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EquiRelief. All rights reserved. <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="supplement-finder.js"></script>
+</body>
+</html>
